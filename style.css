@@ -131,6 +131,11 @@ section[id] {
   letter-spacing: -0.045em;
 }
 
+.hero-name-line {
+  display: block;
+  white-space: nowrap;
+}
+
 .hero-text h2 {
   margin: 0 0 1.6rem;
   color: var(--accent);
@@ -466,6 +471,10 @@ section[id] {
   gap: 1.5rem;
 }
 
+.portfolio-card-feature {
+  grid-column: span 3;
+}
+
 .portfolio-card-feature .portfolio-media {
   margin: 0;
 }
@@ -507,15 +516,19 @@ section[id] {
 
 .visuals-grid {
   display: grid;
-  max-width: 760px;
+  max-width: 1000px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .visual-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
   min-width: 0;
+  min-height: 156px;
   margin: 0;
-  overflow: hidden;
+  padding: 0.7rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -531,23 +544,24 @@ section[id] {
 
 .visual-card a {
   display: block;
-  padding: 0.7rem 0.7rem 0;
+  flex: 0 0 96px;
 }
 
 .visual-card img {
   display: block;
-  width: 100%;
-  aspect-ratio: 5 / 4;
+  width: 96px;
+  height: 136px;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: 4px;
   background: #f7f1f3;
 }
 
 .visual-card figcaption {
   display: grid;
-  gap: 0.1rem;
-  padding: 0.7rem;
-  font-size: 0.9rem;
+  gap: 0.35rem;
+  min-width: 0;
+  line-height: 1.4;
+  font-size: 0.95rem;
 }
 
 .visual-card figcaption span {
@@ -776,6 +790,7 @@ section[id] {
 @media (max-width: 900px) {
   .projects-grid,
   .portfolio-grid,
+  .visuals-grid,
   .languages-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -791,6 +806,10 @@ section[id] {
   .portfolio-grid,
   .portfolio-card-video,
   .portfolio-card-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .visuals-grid {
     grid-template-columns: 1fr;
   }
 
@@ -872,12 +891,6 @@ section[id] {
   .job-left,
   .education-left {
     flex-basis: auto;
-  }
-}
-
-@media (max-width: 540px) {
-  .visuals-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
