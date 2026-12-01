@@ -429,9 +429,15 @@ section[id] {
 }
 
 .portfolio-card > p:not(.project-type),
-.portfolio-card-video > div > p:not(.project-type) {
+.portfolio-card-video > div > p:not(.project-type),
+.portfolio-card-feature > div > p:not(.project-type) {
   margin: 0 0 1.2rem;
   color: var(--muted);
+}
+
+.portfolio-card > .project-note {
+  margin-bottom: 0;
+  font-size: 0.82rem;
 }
 
 .project-type {
@@ -451,12 +457,17 @@ section[id] {
   gap: 0.4rem 1.3rem;
 }
 
-.portfolio-card-video {
+.portfolio-card-video,
+.portfolio-card-feature {
   display: grid;
   grid-column: span 2;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
   gap: 1.5rem;
+}
+
+.portfolio-card-feature .portfolio-media {
+  margin: 0;
 }
 
 .video-frame {
@@ -480,16 +491,25 @@ section[id] {
 }
 
 /* Visual communication */
+#visual-work {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+#visual-work .section-title {
+  margin-bottom: 1.25rem;
+}
+
 .visual-work-intro {
   max-width: 70ch;
-  margin: 0 0 2rem;
+  margin: 0 0 1.5rem;
   color: var(--muted);
 }
 
 .visuals-grid {
   display: grid;
+  max-width: 760px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .visual-card {
@@ -511,13 +531,13 @@ section[id] {
 
 .visual-card a {
   display: block;
-  padding: 1rem 1rem 0;
+  padding: 0.7rem 0.7rem 0;
 }
 
 .visual-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 5 / 4;
   object-fit: contain;
   border-radius: 6px;
   background: #f7f1f3;
@@ -526,12 +546,13 @@ section[id] {
 .visual-card figcaption {
   display: grid;
   gap: 0.1rem;
-  padding: 1rem;
+  padding: 0.7rem;
+  font-size: 0.9rem;
 }
 
 .visual-card figcaption span {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
 }
 
 /* Parcours */
@@ -755,12 +776,12 @@ section[id] {
 @media (max-width: 900px) {
   .projects-grid,
   .portfolio-grid,
-  .visuals-grid,
   .languages-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .portfolio-card-video {
+  .portfolio-card-video,
+  .portfolio-card-feature {
     grid-column: span 2;
   }
 }
@@ -768,12 +789,13 @@ section[id] {
 @media (max-width: 700px) {
   .portfolio-heading,
   .portfolio-grid,
-  .visuals-grid,
-  .portfolio-card-video {
+  .portfolio-card-video,
+  .portfolio-card-feature {
     grid-template-columns: 1fr;
   }
 
-  .portfolio-card-video {
+  .portfolio-card-video,
+  .portfolio-card-feature {
     grid-column: auto;
   }
 
@@ -850,6 +872,12 @@ section[id] {
   .job-left,
   .education-left {
     flex-basis: auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .visuals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
