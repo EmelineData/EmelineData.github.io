@@ -245,6 +245,14 @@ section[id] {
   margin-top: 0;
 }
 
+.skills-heading {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .skills-grid,
 .projects-grid,
 .languages-grid {
@@ -471,6 +479,61 @@ section[id] {
   color: var(--muted);
 }
 
+/* Visual communication */
+.visual-work-intro {
+  max-width: 70ch;
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+.visuals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.visual-card {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.visual-card:hover,
+.visual-card:focus-within {
+  border-color: var(--border-hover);
+  box-shadow: var(--glow);
+  transform: translateY(-3px);
+}
+
+.visual-card a {
+  display: block;
+  padding: 1rem 1rem 0;
+}
+
+.visual-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #f7f1f3;
+}
+
+.visual-card figcaption {
+  display: grid;
+  gap: 0.1rem;
+  padding: 1rem;
+}
+
+.visual-card figcaption span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 /* Parcours */
 .resume-container {
   max-width: 1000px;
@@ -551,6 +614,42 @@ section[id] {
 .job-description p,
 .degree-description p {
   margin: 0 0 0.8rem;
+}
+
+.degree-description .thesis-title {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.publication-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publication-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.3rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.publication-list li > a {
+  font-weight: 700;
+}
+
+.publication-list span,
+.publication-more {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.publication-more {
+  margin: 1rem 0 0;
 }
 
 .language-item {
@@ -656,6 +755,7 @@ section[id] {
 @media (max-width: 900px) {
   .projects-grid,
   .portfolio-grid,
+  .visuals-grid,
   .languages-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -668,6 +768,7 @@ section[id] {
 @media (max-width: 700px) {
   .portfolio-heading,
   .portfolio-grid,
+  .visuals-grid,
   .portfolio-card-video {
     grid-template-columns: 1fr;
   }
